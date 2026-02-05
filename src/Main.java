@@ -3,19 +3,11 @@ public class Main {
 
         int[] numeros = new int[10];
 
-        // Ordenar el array de mayor a menor y mostrarlo por pantalla.
+        // Mostrar únicamente los números pares del array ordenado previamente.
 
         for (int i = 0; i < 10; i++) {
             numeros[i] = (int) (Math.random() * 100) + 1;
         }
-
-        // Mostrar antes
-        System.out.println("Antes:");
-        for (int i = 0; i < 10; i++) {
-            System.out.print(numeros[i] + " ");
-        }
-
-        System.out.println("\n");
 
         // Ordenar de MAYOR a MENOR
         for (int i = 0; i < 10; i++) {
@@ -29,9 +21,18 @@ public class Main {
         }
 
         // Mostrar después
-        System.out.println("Después (ordenado):");
+        System.out.println("Array ordenado :");
         for (int i = 0; i < 10; i++) {
             System.out.print(numeros[i] + " ");
+        }
+        System.out.println();
+
+        // Mostrar SOLO los números PARES del Array ordenado
+        System.out.println("Solo números pares :");
+        for (int i = 0; i < 10; i++) {
+            if (numeros[i] % 2 == 0) {
+                System.out.print(numeros[i] + " ");
+            }
         }
     }
 }
