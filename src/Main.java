@@ -2,8 +2,7 @@ public class Main {
     public static void main(String[] args) {
 
         int[] numeros = new int[10];
-
-        // Mostrar únicamente los números pares del array ordenado previamente.
+        int suma = 0;
 
         for (int i = 0; i < 10; i++) {
             numeros[i] = (int) (Math.random() * 100) + 1;
@@ -20,19 +19,49 @@ public class Main {
             }
         }
 
-        // Mostrar después
+        // Mostrar array ordenado
         System.out.println("Array ordenado :");
         for (int i = 0; i < 10; i++) {
             System.out.print(numeros[i] + " ");
+            suma += numeros[i];
         }
         System.out.println();
 
-        // Mostrar SOLO los números PARES del Array ordenado
-        System.out.println("Solo números pares :");
+        // Mostrar solo pares
+        System.out.println("Solo numeros pares :");
         for (int i = 0; i < 10; i++) {
             if (numeros[i] % 2 == 0) {
                 System.out.print(numeros[i] + " ");
             }
         }
+        System.out.println();
+
+        // Version 4: Dos arrays, pares e impares
+        int contPares = 0, contImpares = 0;
+        for (int i = 0; i < 10; i++) {
+            if (numeros[i] % 2 == 0)
+                contPares++;
+            else
+                contImpares++;
+        }
+
+        int[] pares = new int[contPares];
+        int[] impares = new int[contImpares];
+        int iPares = 0, iImpares = 0;
+
+        for (int i = 0; i < 10; i++) {
+            if (numeros[i] % 2 == 0)
+                pares[iPares++] = numeros[i];
+            else
+                impares[iImpares++] = numeros[i];
+        }
+
+        System.out.print("Array de pares : ");
+        for (int p : pares) System.out.print(p + " ");
+        System.out.println();
+
+        System.out.print("Array de impares : ");
+        for (int im : impares) System.out.print(im + " ");
+        System.out.println();
     }
 }
