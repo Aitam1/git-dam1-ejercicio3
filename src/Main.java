@@ -28,7 +28,7 @@ public class Main {
         System.out.println();
 
         // Mostrar solo pares
-        System.out.println("Solo números pares :");
+        System.out.println("Solo numeros pares :");
         for (int i = 0; i < 10; i++) {
             if (numeros[i] % 2 == 0) {
                 System.out.print(numeros[i] + " ");
@@ -39,5 +39,14 @@ public class Main {
         // Version 4: Media de los numeros
         double media = (double) suma / numeros.length;
         System.out.println("Media de los numeros : " + media);
+
+        // Version 5: Numeros por encima de la media
+        System.out.println("Numeros por encima de la media :");
+        for (int i = 0; i < 10; i++) {
+            if (numeros[i] > media) {
+                System.out.print(numeros[i] + " ");
+            }
+        }
+        System.out.println();
     }
 }
