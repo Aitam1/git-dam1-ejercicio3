@@ -2,8 +2,7 @@ public class Main {
     public static void main(String[] args) {
 
         int[] numeros = new int[10];
-
-        // Mostrar únicamente los números pares del array ordenado previamente.
+        int suma = 0;
 
         for (int i = 0; i < 10; i++) {
             numeros[i] = (int) (Math.random() * 100) + 1;
@@ -20,19 +19,25 @@ public class Main {
             }
         }
 
-        // Mostrar después
+        // Mostrar array ordenado
         System.out.println("Array ordenado :");
         for (int i = 0; i < 10; i++) {
             System.out.print(numeros[i] + " ");
+            suma += numeros[i];
         }
         System.out.println();
 
-        // Mostrar SOLO los números PARES del Array ordenado
+        // Mostrar solo pares
         System.out.println("Solo números pares :");
         for (int i = 0; i < 10; i++) {
             if (numeros[i] % 2 == 0) {
                 System.out.print(numeros[i] + " ");
             }
         }
+        System.out.println();
+
+        // Version 4: Media de los numeros
+        double media = (double) suma / numeros.length;
+        System.out.println("Media de los numeros : " + media);
     }
 }
