@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
 
@@ -63,5 +65,23 @@ public class Main {
         System.out.print("Array de impares : ");
         for (int im : impares) System.out.print(im + " ");
         System.out.println();
+
+        // Version 5: Buscar numero indicado por el usuario
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Introduce un numero a buscar : ");
+        int buscar = sc.nextInt();
+        boolean encontrado = false;
+
+        for (int i = 0; i < 10; i++) {
+            if (numeros[i] == buscar) {
+                System.out.println("Numero encontrado en la posicion : " + i);
+                encontrado = true;
+                break;
+            }
+        }
+
+        if (!encontrado) {
+            System.out.println("El numero no existe en el array.");
+        }
     }
 }
